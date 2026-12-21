@@ -7,14 +7,13 @@
 ;;;; Emacs versions or on other OSes.
 ;;;;
 ;;;; Top-level addons: use-package, gnu-elpa-keyring-update, diminish, counsel,
-;;;; ivy-prescient, swiper, volatile-highlights, which-key, dash, powerline,
-;;;; pinentry, vundo, org-bullets, org-present, ob-restclient, magit,
-;;;; git-gutter, eshell-prompt-extras, lsp-mode, lsp-ivy, aggressive-indent,
-;;;; company, smartparens, clojure-mode, cider, flycheck-clj-kondo,
-;;;; haskell-mode, lsp-haskell, proof-general, auctex, web-mode, rainbow-mode,
-;;;; json-mode, pyvenv, anaconda-mode, company-anaconda, lsp-pyright,
-;;;; markdown-mode, gnuplot-mode, w3m, gptel, ob-dall-e-shell, emacs-codex-ide,
-;;;; htmlize.
+;;;; ivy-prescient, swiper, volatile-highlights, dash, powerline, pinentry,
+;;;; vundo, org-bullets, org-present, ob-restclient, magit, git-gutter,
+;;;; eshell-prompt-extras, lsp-mode, lsp-ivy, aggressive-indent, company,
+;;;; smartparens, clojure-mode, cider, flycheck-clj-kondo, haskell-mode,
+;;;; lsp-haskell, proof-general, auctex, web-mode, rainbow-mode, json-mode,
+;;;; pyvenv, anaconda-mode, company-anaconda, lsp-pyright, markdown-mode,
+;;;; gnuplot-mode, w3m, gptel, ob-dall-e-shell, emacs-codex-ide, htmlize.
 ;;;;
 ;;;; System packages used: aspell, aspell-en, aspell-de, Leiningen, clj-kondo,
 ;;;; cljfmt, Babashka, GHC, HLS, fzf, rg, mutt, w3m, ollama, Fira Code font.
@@ -654,15 +653,6 @@ If the file doesn't exist, return an empty string."
   :diminish
   :init (volatile-highlights-mode t))
 
-(use-package which-key
-  :ensure t
-  :diminish
-  :custom
-  (which-key-popup-type 'side-window)
-  (which-key-side-window-location 'bottom)
-  (which-key-idle-delay 1.2)
-  :config (which-key-mode))
-
 ;; Add elisp equivalents of Clojure's threading macros, `->' and `->>'.
 (use-package dash
   :ensure t
@@ -1045,6 +1035,18 @@ summaries, and follow-up questions.")
   :ensure t
   :defer t
   :custom (htmlize-output-type 'inline-css))
+
+;; Now included in Emacs 30.1, so no longer an external package.  Leaving here
+;; to turn on for remaining older systems.
+;; TODO: Move to below block later.
+(use-package which-key
+  :ensure nil
+  :diminish
+  :custom
+  (which-key-popup-type 'side-window)
+  (which-key-side-window-location 'bottom)
+  (which-key-idle-delay 1.2)
+  :config (which-key-mode 1))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;; Built-in Modes

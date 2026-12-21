@@ -998,6 +998,8 @@ summaries, and follow-up questions.")
   :config
   (add-hook 'gptel-post-response-functions 'gptel-end-of-response)
   (add-hook 'gptel-post-stream-hook 'gptel-auto-scroll)
+  ;; Workaround for startup warning.
+  (declare-function gptel-make-openai "gptel-openai")
   ;; gptel only creates ChatGPT automatically when no backend is registered.
   (setq-default gptel-backend
                 (gptel-make-openai "ChatGPT" :key 'gptel-api-key :stream t))

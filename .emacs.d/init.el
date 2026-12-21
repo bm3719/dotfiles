@@ -998,10 +998,19 @@ If the file doesn't exist, return an empty string."
   (gptel-api-key (bcm/strip-trailing-crlf
                   (bcm/read-file-contents "~/.emacs.d/openai.key")))
   (gptel-default-mode 'org-mode)
-  (gptel-model 'gpt-5.4-mini)
+  (gptel-model 'gpt-6.1-terra)
+  (gptel-system-prompt
+   "You are a technical assistant running inside GNU Emacs.
+Respond precisely, preferring long-form prose instead of lists. Assume
+an experienced technical and theoretical audience. Use Org-mode
+formatting instead of Markdown. Avoid unnecessary introductions,
+summaries, and follow-up questions.")
   :config
   (add-hook 'gptel-post-response-functions 'gptel-end-of-response)
   (add-hook 'gptel-post-stream-hook 'gptel-auto-scroll)
+  ;; gptel only creates ChatGPT automatically when no backend is registered.
+  (setq-default gptel-backend
+                (gptel-make-openai "ChatGPT" :key 'gptel-api-key :stream t))
   ;; Register local ollama backend.
   ;; TODO: Sloppy hack to get working without warning.  Remove later.
   (declare-function gptel-make-ollama "gptel")

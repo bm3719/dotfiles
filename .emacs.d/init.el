@@ -984,6 +984,11 @@ If the file doesn't exist, return an empty string."
 (use-package gptel
   :ensure t
   :hook (gptel-mode . visual-line-mode)
+  :init
+  ;; For some reason, this var only gets assigned if in :init.  I think this
+  ;; would work if it was the only backend here, but not as currently setup.
+  (defvar gptel-grok-key
+    (bcm/strip-trailing-crlf (bcm/read-file-contents "~/.emacs.d/grok.key")))
   :custom
   (gptel-api-key (bcm/strip-trailing-crlf
                   (bcm/read-file-contents "~/.emacs.d/openai.key")))
@@ -1003,6 +1008,10 @@ summaries, and follow-up questions.")
   ;; gptel only creates ChatGPT automatically when no backend is registered.
   (setq-default gptel-backend
                 (gptel-make-openai "ChatGPT" :key 'gptel-api-key :stream t))
+  (declare-function gptel-make-xai "gptel-openai-extras")
+  (gptel-make-xai "grok"
+    :stream t
+    :key 'gptel-grok-key)
   ;; Register local ollama backend.
   ;; TODO: Sloppy hack to get working without warning.  Remove later.
   (declare-function gptel-make-ollama "gptel")

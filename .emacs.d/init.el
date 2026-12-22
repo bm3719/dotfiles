@@ -1043,6 +1043,11 @@ summaries, and follow-up questions.")
   :defer t
   :custom (htmlize-output-type 'inline-css))
 
+(use-package xclip
+  :ensure t
+  :config
+  (xclip-mode 1))
+
 ;; Now included in Emacs 30.1, so no longer an external package.  Leaving here
 ;; to turn on for remaining older systems.
 ;; TODO: Move to below block later.

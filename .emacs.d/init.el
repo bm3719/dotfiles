@@ -651,7 +651,7 @@ If the file doesn't exist, return an empty string."
 (use-package volatile-highlights
   :ensure t
   :diminish
-  :init (volatile-highlights-mode t))
+  :config (volatile-highlights-mode 1))
 
 ;; Add elisp equivalents of Clojure's threading macros, `->' and `->>'.
 (use-package dash

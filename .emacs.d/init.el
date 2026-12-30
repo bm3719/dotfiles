@@ -1610,23 +1610,43 @@ summaries, and follow-up questions.")
 
 ;;; ERC
 (require 'erc)
+(add-to-list 'erc-modules 'log)
+;; Log activity real-time, instead of only on /part or /quit.
+(setq erc-log-channels-directory "~/log"
+      erc-log-write-after-insert t
+      erc-log-write-after-send t)
 ;; Can move the remainder of this to ~/.emacs.d/.ercrc.el later if including a
 ;; user/pass.
 (defun bcm/erc ()
   "Start ERC and connect to Libera with pre-set credentials."
   (interactive)
-  (erc :server "irc.libera.chat" :port 6667))
+  (erc :server "irc.libera.chat"
+       :port 6667
+       :user "jpegasus"
+       :full-name "Sir HODLsalot"))
 (setq erc-interpret-mirc-color t
       erc-kill-buffer-on-part t
-      erc-kill-server-buffer-on-quit t)
+      erc-kill-server-buffer-on-quit t
+      erc-server-reconnect-attempts t  ; Continuously attempt reconnect.
+      erc-server-reconnect-timeout 60) ; Default was 1.
+(set-face-attribute 'erc-input-face nil :foreground "khaki")
+(set-face-attribute 'erc-my-nick-face nil :foreground "khaki")
+(with-eval-after-load 'erc-stamp
+  (set-face-attribute 'erc-timestamp-face nil :foreground "#888888"))
 (setq erc-autojoin-channels-alist
-      '(("libera" "#haskell")))
-;; Hiding messages in channels.  According to docs, this should work, but
-;; doesn't.  Putting all those message types in erc-hide-list doesn't either.
-(setq erc-hide-list '("AWAY"))
+      '(("libera" "##philosophy")
+        ("libera" "##psychology")))
+;; For hiding away messages in specific channels: according to docs, this
+;; should work, but doesn't.  Putting all those message types in erc-hide-list
+;; doesn't either.  Need to hide QUITs globally too, since they don't get
+;; filtered properly by the below.  I think this has to do with the hide
+;; predicate having no channel parameter, so QUIT in erc-channel-hide-list
+;; never applies.  Same with NICK.
+(setq erc-hide-list '("AWAY" "QUIT" "NICK"))
+;; Note: these are case-sensitive.
 (defvar bcm/erc-hide-channels
   '("#haskell" "#clojure" "#emacs" "#rocq" "##typetheory" "##categorytheory"
-    "##philosophy" "##psychology" "##deutsch"))
+    "##philosophy" "##psychology" "##deutsch" "##books"))
 (with-eval-after-load 'erc
   (setq erc-channel-hide-list
         (mapcar (lambda (channel)

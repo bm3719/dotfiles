@@ -554,6 +554,20 @@ If the file doesn't exist, return an empty string."
         (buffer-substring-no-properties (point-min) (point-max)))
     ""))
 
+;; Suppress emojis in terminal mode, which sometimes cause screen corruption.
+;; This marks the emoji ranges as glyphless so Emacs draws a one-column space
+;; instead.  Mainly a problem in ERC buffers.  Note this will affect all
+;; buffers though, so comment this out if those are needed for some reason.  I
+;; think the actual problem is not Emacs, but when my terminal, kitty, renders
+;; them and desyncs column count.  Grabbed these ranges off internet, so not
+;; 100% sure about coverage.
+(unless (display-graphic-p)
+  (dolist (range '((#x1F000 . #x1FAFF)  ; Pictographs, emoticons, flags.
+                   (#x2600 . #x27BF)    ; Misc symbols and dingbats.
+                   (#xFE00 . #xFE0F)    ; Variation selectors.
+                   (#x200D . #x200D)))  ; Zero-width joiner.
+    (set-char-table-range glyphless-char-display range 'thin-space)))
+
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;; Package System Initialization
 

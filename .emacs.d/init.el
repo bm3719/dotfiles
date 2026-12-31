@@ -1631,8 +1631,13 @@ summaries, and follow-up questions.")
       erc-server-reconnect-timeout 60) ; Default was 1.
 (set-face-attribute 'erc-input-face nil :foreground "khaki")
 (set-face-attribute 'erc-my-nick-face nil :foreground "khaki")
+;; Redo fill for ERC buffers.  Delete these 2 sexps and
+;; erc-timestamp-use-align-to setting to return to default.
+(setq erc-modules (delq 'fill erc-modules))
+(add-hook 'erc-mode-hook #'visual-line-mode)
 (with-eval-after-load 'erc-stamp
-  (set-face-attribute 'erc-timestamp-face nil :foreground "#888888"))
+  (set-face-attribute 'erc-timestamp-face nil :foreground "#888888")
+  (setq erc-timestamp-use-align-to 1))
 (setq erc-autojoin-channels-alist
       '(("libera" "##philosophy")
         ("libera" "##psychology")))
